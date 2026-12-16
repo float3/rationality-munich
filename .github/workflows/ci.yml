@@ -37,7 +37,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: cachix/install-nix-action@v31
+      - uses: cachix/install-nix-action@v32
       - name: Formatting
         run: nix run nixpkgs#alejandra -- --check .
       - name: Flake outputs evaluate
@@ -83,7 +83,7 @@ jobs:
               xml.dom.minidom.parse(f)
               print("ok", f)
           EOF
-      - uses: cachix/install-nix-action@v31
+      - uses: cachix/install-nix-action@v32
       # Offline, laid out the way nginx serves it: the pages at the root, and
       # the calendar pages this design does not have yet under /calendar/.
       - name: Links between the pages
@@ -116,7 +116,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: cachix/install-nix-action@v31
+      - uses: cachix/install-nix-action@v32
       # 403 and 429 pass: Substack and others refuse GitHub's servers
       # outright, dead page or not. 502-504 pass too: a site that is down
       # for a while. A dead page is a 404 or 410, or a domain that no
