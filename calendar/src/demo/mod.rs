@@ -11,10 +11,12 @@
 //! - `calendar/index.html`: this month and next as week grids, then the list
 //! - `events/<id>/index.html`: one page per upcoming event
 //! - `tools/`: what this site hosts for other groups to use
+//! - `acx-weekend/`: the February 2027 weekend and its sign-up (`acx.rs`)
 //! - `subscribe/`, `privacy/`, `impressum/`, `about/`: the text pages
 //! - `404.html`, `robots.txt`, `sitemap.xml`, `.well-known/security.txt`
 //! - `style.css`, `og.png`, `munich.webp`, `favicon.svg`
 
+mod acx;
 mod feeds;
 mod figures;
 mod groups;
@@ -752,6 +754,15 @@ pub fn build(
             },
         ),
         (
+            "acx-weekend/index.html",
+            Shell {
+                title: "4th Unofficial ACX Weekend, 26–28 February 2027 · Rationality Munich".into(),
+                description: "A community ACX and LessWrong weekend near Munich, Friday 26 to Sunday 28 February 2027.".into(),
+                canonical: format!("{SITE}{AT}/acx-weekend/"),
+                body: acx::page(),
+            },
+        ),
+        (
             "calendar/subscribe/index.html",
             Shell {
                 title: "Subscribe to the calendar · Rationality Munich".into(),
@@ -933,6 +944,7 @@ mod tests {
             calendar(&upcoming, today),
             event_page(upcoming[0], now),
             subscribe(),
+            acx::page(),
             privacy(),
             impressum(),
             about(now),
@@ -1080,6 +1092,7 @@ mod tests {
             ("impressum", impressum()),
             ("about", about(now)),
             ("tools", tools::page()),
+            ("acx weekend", acx::page()),
             ("404", not_found()),
             ("groups", groups::section()),
             ("more groups", groups::more()),
